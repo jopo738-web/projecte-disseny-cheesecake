@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projecte Corporatiu - Integració Multimèdia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            width: 100%;
+            /* Forcem que el contenidor pare tingui l'alçada exacta */
+            height: 450px; 
+            box-shadow: 0 55px 80px -12px rgba(0, 0, 0, 0.25); 
+        }
+
+        .carousel-slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            animation: fade 0.8s ease-in-out;
+        }
+
+        .carousel-slide.active {
+            display: block;
+        }
+
+        /* Alçada constant estricta per a totes les imatges */
+        .carousel-image-container {
+            width: 100%;
+            height: 100%; 
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f3f4f6;
+        }
+
+        /* Object-fit cover garanteix que s'ompli tot el recuadre sense deformar */
+        .carousel-image-container img {
+            width: 100% ;
+            height: 100% ;
+            object-fit: cover !important;
+            object-position: center; 
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Navegació -->
+    <nav class="sticky top-0 z-50 glass-morphism shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-blue-700">THE CHEESECAKE</div>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#inici" class="hover:text-blue-600 transition">Inici</a>
+                <a href="#serveis" class="hover:text-blue-600 transition">Serveis</a>
+                <a href="#multimedia" class="hover:text-blue-600 transition">Multimèdia</a>
+                <a href="#contacte" class="hover:text-blue-600 transition">Contacte</a>
+            </div>
+            <button class="md:hidden text-2xl" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Secció Inici / Carrusel (2.3) -->
+    <section id="inici" class="container mx-auto px-6 py-12">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="text-5xl font-extrabold leading-tight mb-6">La CHEESECAKE que estaves buscant està aquí!</h1>
+                <p class="text-lg text-gray-600 mb-8">Benvinguts a la nostra pàgina web. Aquí trobaràs tota la informació sobre els nostres serveis, valors i novetats.</p>
+                <a href="#contacte" class="bg-blue-600 text-white px-8 py-4 rounded-lg font-bold hover:bg-blue-700 transition shadow-lg">Descobreix més</a>
+            </div>
+            
+            <!-- Slideshow d'imatges editades amb GIMP -->
+            <div class="carousel-container shadow-2xl bg-white">
+                <div class="carousel-slide active">
+                    <div class="carousel-image-container">
+                        <img src="fotos_del_gimp_editades_amb_els_arxius/foto_pastis_sencer.jpg" alt="Pastís Sencer">
+                    </div>
+                    <div class="absolute bottom-0 bg-black/60 text-white p-3 w-full backdrop-blur-sm text-center">
+                        <p class="text-sm font-semibold">Imatge Promocional 1 (Editada GIMP)</p>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="carousel-slide">
+                    <div class="carousel-image-container">
+                        <img src="fotos_del_gimp_editades_amb_els_arxius/porcio_pastis_lotus_editada.jpg" alt="Porció Lotus">
+                    </div>
+                    <div class="absolute bottom-0 bg-black/60 text-white p-3 w-full backdrop-blur-sm text-center">
+                        <p class="text-sm font-semibold">Imatge Promocional 2 (Editada GIMP)</p>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="carousel-slide">
+                    <div class="carousel-image-container">
+                        <img src="fotos_del_gimp_editades_amb_els_arxius/porcio_pastis_normal_editada.jpg" alt="Porció Normal">
+                    </div>
+                    <div class="absolute bottom-0 bg-black/60 text-white p-3 w-full backdrop-blur-sm text-center">
+                        <p class="text-sm font-semibold">Imatge Promocional 3 (Editada GIMP)</p>
+                    </div>
+                </div>
+                
+                <button onclick="changeSlide(-1)" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/30 hover:bg-white/50 p-2 rounded-full text-white">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button onclick="changeSlide(1)" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/30 hover:bg-white/50 p-2 rounded-full text-white">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secció Vídeo Promocional (2.1) -->
+    <section id="video" class="bg-gray-900 py-20 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-12">Vídeo Promocional</h2>
+            <div class="max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-2xl border-4 border-gray-800">
+                <!-- Substitueix "video-promocional.mp4" pel teu fitxer de vídeo editat -->
+                <video controls class="w-full">
+                    <source src="video_promocional_acavat/cheese_cake.mp4" type="video/mp4">
+                    El teu navegador no suporta el format de vídeo.
+                </video>
+            </div>
+            <p class="mt-6 text-gray-400">Coneix la nostra història en menys de 1 minut.</p>
+        </div>
+    </section>
+
+    <!-- Secció Podcast i Infografia (2.2 i 2.5) -->
+    <section id="multimedia" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                
+                <!-- Podcast Corporatiu -->
+                <div class="space-y-6">
+                    <h2 class="text-3xl font-bold">Podcast Corporatiu</h2>
+                    <p class="text-gray-600 text-lg">Escolta la nostra visió i els objectius de futur directament de la nostra veu.</p>
+                    <div class="bg-blue-50 p-8 rounded-2xl border border-blue-100">
+                        <div class="flex items-center space-x-6 mb-4">
+                            <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center text-white text-2xl animate-pulse">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Els nostres Valors</h4>
+                                <p class="text-sm text-gray-500">Durada: 0:37 min</p>
+                            </div>
+                        </div>
+                        <audio controls class="w-full">
+                            <source src="potcast/podcast_cheesecake.mp3" type="audio/mpeg">
+                            El teu navegador no suporta el format d'àudio.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- Infografia -->
+                <div class="space-y-6">
+                    <h2 class="text-3xl font-bold">Com és la nostre cheesecake?</h2>
+                    <p class="text-gray-600 text-lg">Descobreix el nostre procés de treball mitjançant aquesta infografia interactiva.</p>
+                    <div class="relative w-full rounded-2xl overflow-hidden shadow-lg aspect-video">
+                        <div class="w-full h-full bg-gray-200 flex items-center justify-center border-2 border-dashed border-gray-400">
+                             <iframe loading="lazy" 
+                            style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0;"
+                            src="https://view.genially.com/69c9338d518e61191b753b8b" 
+                            allowfullscreen="allowfullscreen" 
+                            allow="fullscreen">
+                        </iframe>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Secció Mapa Interactiu (2.4) -->
+    <section id="contacte" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-12 text-center">On ens pots trobar?</h2>
+            <div class="grid lg:grid-cols-3 gap-12 items-start">
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <h4 class="font-bold text-blue-700 mb-2">The Cheesecake</h4>
+                        <p class="text-gray-600">Plaça del mercadal<br>43201 Reus, Catalunya</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <h4 class="font-bold text-blue-700 mb-2">Contacte</h4>
+                        <p class="text-gray-600">Tel: +34 689 145 45 20<br>Email: thecheesecake@gmail.com</p>
+                    </div>
+                </div>
+                
+                <!-- Google Maps Interactiu -->
+                <div class="lg:col-span-2 h-[450px] rounded-2xl overflow-hidden shadow-lg">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3004.0696929440414!2d1.106055175866233!3d41.154830571330336!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a1511d7e465bb1%3A0x50cfd31542445486!2sPla%C3%A7a%20del%20Mercadal%2C%2043201%20Reus%2C%20Tarragona!5e0!3m2!1sca!2ses!4v1774856074114!5m2!1sca!2ses" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <p class="mb-4 font-bold text-xl">Projecte Final - Pràctica Multimèdia</p>
+            <p class="text-blue-300 text-sm">© 2024 Creat per Joan Pomés Mateo per a la pràctica d'Integració de recursos.</p>
+            <div class="flex justify-center space-x-6 mt-6">
+                <a href="#" class="hover:text-blue-400"><i class="fab fa-instagram text-2xl"></i></a>
+                <a href="#" class="hover:text-blue-400"><i class="fab fa-twitter text-2xl"></i></a>
+                <a href="#" class="hover:text-blue-400"><i class="fab fa-linkedin text-2xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Lògica simple del Carrusel
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + direction + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        // Auto-reproducció del carrusel cada 5 segons
+        setInterval(() => changeSlide(1), 5000);
+
+        // Menú mòbil
+        const menuBtn = document.getElementById('menuBtn');
+        menuBtn.addEventListener('click', () => {
+            alert('Menú obert (Simulació per a la pràctica)');
+        });
+    </script>
+</body>
+</html>
